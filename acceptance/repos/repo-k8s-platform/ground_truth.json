@@ -1,0 +1,619 @@
+{
+  "benign_high_entropy": [
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-001",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "bucket-NmaUFeY4i5cg5tGJSAVdVJQJ9GgnNG"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-002",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "bucket-name-DwGFFMB8hnnt_HBhMmiM54p4c4PXi7"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-003",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "cluster-name-f85JHK5vHpYEPNjd8iTbyGwZCuvG3H"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-004",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "namespace-RcTDxFcwgHvw2sD83yj3C3zyJVwe6F"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-005",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "namespace-name-A2P9LECTSech-LbVbYTrHQYnZEfDG3"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-006",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "topic-name-BXWwh2sqicGpFN9Zx4LSbBpfp4XSet"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "queue_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-007",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "queue-name-gdsYKtgmTVXDNtSuS_KSNbfn6rhnn7"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "table_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-008",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "table-name-ZKBVbB8Ldd7bsCgNyVjftQnjcqt_kW"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "index_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-009",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "index-name-aHdU_ZgeuuaFDAVbv4C2wMftMzR-dz"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "service_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-010",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "service-name-pJC5eaY4UpbHnguPLGuu9mQGeSjicu"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "deployment_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-011",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "deployment-name-uidgyPUdd6uzMeHjhBhd_UtaF-t9LH"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "pod_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-012",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "pod-name-B7BxidYStQGNui9q2P2MpCuYR9WKft"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "container_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-013",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "container-name-_GdzNhAVmyXgt7fzv_Pmw--PSTJx8H"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "workload_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-014",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "workload-name-AfQ6WBHvFP2Enmgh_BUs9pNNtvnPkV"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-015",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "random-suffix-WD-vwKvcB_brZuTixu2JD6ktDv4Fj3"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "unique_suffix",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-016",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "unique-suffix-R2jU_auyxyGVrzXA7CTEWzS-UptEQM"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "name_prefix",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-017",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "name-prefix-aGfXvxNcrfWfUbL9swZLjtytJ7zniU"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resource_prefix",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-018",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "resource-prefix-Y2D-MeZe92f9jMMmAC-N7WFiZLf2Ep"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "generated_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-019",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "generated-name-fDqUjzxBfSD2VaHWXi4z3BBMEEcrBj"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resource_name",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-020",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "resource-name-FNY27432y5xda4rBS6Xnvrty6a_zhX"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "region_identifier",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-021",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "region-identifier-c5FgNyakXwbGGqSM9eNNMQS-i5Wrpf"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "zone_identifier",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-022",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "zone-identifier-LDm6XSSAd_t5TaKtMV-cgKL4tuPWS8"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-023",
+      "rule_hint": "content-digest-fields",
+      "value": "068cd8076bb942eebc044bc070856ad1d3844a0023d630cc46336322e9cb587d"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "config_checksum",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-024",
+      "rule_hint": "content-digest-fields",
+      "value": "73562caaf7f11177175ebad40072c956cd5822902b6925944dcae73643e9c0a4"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-025",
+      "rule_hint": "content-digest-fields",
+      "value": "e010b7ce1993363d71e138984ee4f590"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-026",
+      "rule_hint": "content-digest-fields",
+      "value": "a389e702991c7b719331b98752f0cc335c5fbb77"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "image_digest",
+      "file": "manifests/configmap.yaml",
+      "id": "benign-027",
+      "rule_hint": "content-digest-fields",
+      "value": "2ef4970463d07e57eddce374ceec5261a665dd4a375c81fb36af246b68a3e82c"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "helm/values.yaml",
+      "id": "benign-028",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "bucket-3tcpPwnHMZV7NwyFqPF8ULWi8S9Ck4"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "clusterName",
+      "file": "helm/values.yaml",
+      "id": "benign-029",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "cluster-name--9m8GeDAgBsQNQiAEgQgMpdu6zY4Mt"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace",
+      "file": "helm/values.yaml",
+      "id": "benign-030",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "namespace-FyYwXcBkDthGmjcGV8SMt56FrvbU6P"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topicName",
+      "file": "helm/values.yaml",
+      "id": "benign-031",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "topic-name-yip6mJUGSCnWjLuemJ7JD_Jg6RuXAJ"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "queueName",
+      "file": "helm/values.yaml",
+      "id": "benign-032",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "queue-name-2u5RB9MzNbsRCFC7TGKHsKaL4LF_ui"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "tableName",
+      "file": "helm/values.yaml",
+      "id": "benign-033",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "table-name-EgAC7SdMvTpQdifrhT4gGEzbmayaHX"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "indexName",
+      "file": "helm/values.yaml",
+      "id": "benign-034",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "index-name-tVQCnwSLaPm7wb58L7dCF7f6ad9gEd"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "serviceName",
+      "file": "helm/values.yaml",
+      "id": "benign-035",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "service-name-mdYtKDxA2LYKsX2qWna6vjE6uwKFQv"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "randomSuffix",
+      "file": "helm/values.yaml",
+      "id": "benign-036",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "random-suffix-NcP_tw4c3wChhXfdnxjpcKTiri7gvu"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resourcePrefix",
+      "file": "helm/values.yaml",
+      "id": "benign-037",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "resource-prefix-2mHAeGedzYvj-9YXzx_4TQePFvmVA_"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "deploymentName",
+      "file": "helm/values.yaml",
+      "id": "benign-038",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "deployment-name-MZJ6pAVAPMD2KkVX7-taThcndrDCP8"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "helm/values.yaml",
+      "id": "benign-039",
+      "rule_hint": "content-digest-fields",
+      "value": "21285a5b51ec314ad8537dbfc5071418"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "imageDigest",
+      "file": "helm/values.yaml",
+      "id": "benign-040",
+      "rule_hint": "content-digest-fields",
+      "value": "0af69d6bdd43b8f45693e44c5b5e398289a8e280185180416da16acb52a72a04"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commitSha",
+      "file": "helm/values.yaml",
+      "id": "benign-041",
+      "rule_hint": "content-digest-fields",
+      "value": "9c460c9df99b9ea72dc371a2997e64c5154cdc1b"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "helm/values.yaml",
+      "id": "benign-042",
+      "rule_hint": "content-digest-fields",
+      "value": "0679e984b80c6ed635fd46f91a6f89f4"
+    },
+    {
+      "archetype": "encoded-config-blob",
+      "field": "configBlob",
+      "file": "helm/values.yaml",
+      "id": "benign-043",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "Q6tWe47jj2Mdnwl4-CQyYmJXepEAZv0wrzuN_t1ndwuF9DtJoW73Hv5e"
+    },
+    {
+      "archetype": "encoded-config-blob",
+      "field": "integrity",
+      "file": "helm/values.yaml",
+      "id": "benign-044",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "sha256-l__hp0hrwYZqkEYowXObP4C5LA1K5AktjeM11Grz0ATy"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum/config",
+      "file": "manifests/annotations.yaml",
+      "id": "benign-045",
+      "rule_hint": "content-digest-fields",
+      "value": "18199bf6bc0b5a4172f68ebc2785b93437f51524f3f106c6eb789e11b9d43380"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "deployment-checksum",
+      "file": "manifests/annotations.yaml",
+      "id": "benign-046",
+      "rule_hint": "content-digest-fields",
+      "value": "a440d74b1f04571cd272d2c2e342e0b974ac1936c518112421daed0aba6e2fa5"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "manifests/platform-config.json",
+      "id": "benign-047",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "k8s-assets-qVpS88MpygDVpD6gKaiHCAd9ECynEera"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "manifests/platform-config.json",
+      "id": "benign-048",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "k8s-eks-6nvL2sgweBdbEBzFcF8KjBGxp-C6PY"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "manifests/platform-config.json",
+      "id": "benign-049",
+      "rule_hint": "content-digest-fields",
+      "value": "f581ba30967263f6c09eafb24baaadc6afb9c708b7a93926e013a944433974e8"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "manifests/platform-config.json",
+      "id": "benign-050",
+      "rule_hint": "content-digest-fields",
+      "value": "efed210a5af3ac87dac346d81ddf0e1a"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": "manifests/platform-config.json",
+      "id": "benign-051",
+      "rule_hint": "content-digest-fields",
+      "value": "3996a6e354714d66317bdfd376ca3bb46015894b"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "manifests/platform-config.json",
+      "id": "benign-052",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "5srkHNxdXRSrr6DRZ--MR2FmGE5q4BV9"
+    },
+    {
+      "archetype": "encoded-config-blob",
+      "field": "config_blob",
+      "file": "manifests/platform-config.json",
+      "id": "benign-053",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "aIO9jTSXOsH6dV65Q1sFkud8jeiL7ags5VayHpox7A23mnzcwKVTCYFX"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "manifests/platform-config.json",
+      "id": "benign-054",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "k8s-topic-ieSecg5DwJ26jziYgHq5FnFaZf2R"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "org.opencontainers.image.revision",
+      "file": "Dockerfile",
+      "id": "benign-055",
+      "rule_hint": "content-digest-fields",
+      "value": "7ddea8b926a21e0ef1743e24a817609318f2ffbe"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "Dockerfile",
+      "id": "benign-056",
+      "rule_hint": "source-code-config-constants",
+      "value": "docker-eks-WJtXG3HAMVgg4DJgdazssdgJPJpKVu"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket_name",
+      "file": "Dockerfile",
+      "id": "benign-057",
+      "rule_hint": "source-code-config-constants",
+      "value": "docker-assets-u83wSy93aWkNpUqAEyzyaurJEm5Rtnij"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "Dockerfile",
+      "id": "benign-058",
+      "rule_hint": "content-digest-fields",
+      "value": "b214cb9bbf9ce6fcdad3dd1b885a1bfd7d1481ecc186715e127901f769fd3a4d"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "Dockerfile",
+      "id": "benign-059",
+      "rule_hint": "source-code-config-constants",
+      "value": "zbWdmB4gcKJ6sstdH5EJDhRURHDBMUXb"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "scripts/deploy.sh",
+      "id": "benign-060",
+      "rule_hint": "source-code-config-constants",
+      "value": "sh-eks-_Bv-9zJqCAkE-QcEmtHadXGcW-J-qW"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket_name",
+      "file": "scripts/deploy.sh",
+      "id": "benign-061",
+      "rule_hint": "source-code-config-constants",
+      "value": "sh-assets-YTV7Eg4WkF8KvHU5xVQq96sJKaszzTqe"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "scripts/deploy.sh",
+      "id": "benign-062",
+      "rule_hint": "source-code-config-constants",
+      "value": "ga3Wa9YVDcMAwH8iyR69QEMQLsXbBB5d"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "scripts/deploy.sh",
+      "id": "benign-063",
+      "rule_hint": "content-digest-fields",
+      "value": "2c66a1b9ba6f1ab9916d0e28e928458781912c4aa9b7f7ddfa0e829f1e161b9c"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": "scripts/deploy.sh",
+      "id": "benign-064",
+      "rule_hint": "content-digest-fields",
+      "value": "b204f2ef245db0faf11619e8e2a1cfb6b2762bb1"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace",
+      "file": "scripts/rollout.sh",
+      "id": "benign-065",
+      "rule_hint": "source-code-config-constants",
+      "value": "k8s-topic-8sCw5jGj36vwNi_-kSk9BazifzBm"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "scripts/rollout.sh",
+      "id": "benign-066",
+      "rule_hint": "source-code-config-constants",
+      "value": "d3e55d97d5cd2761061dd40d1059fa48"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "scripts/rollout.sh",
+      "id": "benign-067",
+      "rule_hint": "content-digest-fields",
+      "value": "$NAMESPACE"
+    }
+  ],
+  "description": "Kubernetes/Helm manifests, Dockerfile and shell deployment scripts.",
+  "generator": "acceptance/build_fixtures.py",
+  "note": "Synthetic fixtures. Values are not real credentials.",
+  "real_secrets": [
+    {
+      "expected_plugin": "KeywordDetector",
+      "field": "password",
+      "file": "manifests/secret.yaml",
+      "id": "real-068",
+      "kind": "k8s-password",
+      "value": "nnWnbhFPZ_sCse_sVz38wEFiqyJz2awA"
+    },
+    {
+      "expected_plugin": "Base64 High Entropy String",
+      "field": "token",
+      "file": "manifests/secret.yaml",
+      "id": "real-069",
+      "kind": "k8s-token",
+      "value": "suF5GFcZNhn3x3CaSD3_Cjkp3vuVPsmjv-pp9ppb"
+    },
+    {
+      "expected_plugin": "KeywordDetector",
+      "field": "api_key",
+      "file": "manifests/secret.yaml",
+      "id": "real-070",
+      "kind": "k8s-api-key",
+      "value": "E7tRWw_PvW-wibCPmA7GtXCrQ7ZjXzS52ueQjCnk"
+    },
+    {
+      "expected_plugin": "Base64 High Entropy String",
+      "field": "tls.key",
+      "file": "manifests/tls-secret.yaml",
+      "id": "real-071",
+      "kind": "base64-encoded-private-key",
+      "value": "LS0tLS1CRUdJTiBPUEVOU1NIIFBSSVZBVEUgS0VZLS0tLS0KYzI5dFpWTjViblJvWlhScFkwdGxlVTFoZEdWeWFXRnNSbTl5UVdOalpYQjBZVzVqWlZSbGMzUnBibWM9Ci0tLS0tRU5EIE9QRU5TU0ggUFJJVkFURSBLRVktLS0tLQo="
+    },
+    {
+      "expected_plugin": "GitHubTokenDetector",
+      "field": "GITHUB_TOKEN",
+      "file": "Dockerfile.secret",
+      "id": "real-072",
+      "kind": "github-token",
+      "value": "ghp_fake-local-test-token"
+    },
+    {
+      "expected_plugin": "SlackDetector",
+      "field": "slack_token",
+      "file": "helm/secrets.yaml",
+      "id": "real-073",
+      "kind": "slack-token",
+      "value": "xoxb-FAKETOKEN-LOCALTEST"
+    },
+    {
+      "expected_plugin": "StripeDetector",
+      "field": "STRIPE_KEY",
+      "file": "scripts/deploy.sh",
+      "id": "real-074",
+      "kind": "stripe-key",
+      "value": "sk_live_fake_local_test"
+    },
+    {
+      "expected_plugin": "JwtTokenDetector",
+      "field": "token",
+      "file": "manifests/auth-token.yaml",
+      "id": "real-075",
+      "kind": "jwt",
+      "value": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiYWNjZXB0YW5jZS1maXh0dXJlIiwgImlzcyI6ICJkZXRlY3Qtc2VjcmV0cy10ZXN0IiwgImV4cCI6IDQxMDI0NDQ4MDB9.ErQiwCBPC_5nB6_xbArTbVBYr46UramnGU1GEAT928M"
+    },
+    {
+      "expected_plugin": "PrivateKeyDetector",
+      "field": "private_key",
+      "file": "certs/ca.key",
+      "id": "real-076",
+      "kind": "private-key-marker",
+      "value": "-----BEGIN OPENSSH PRIVATE KEY-----"
+    }
+  ],
+  "repo": "repo-k8s-platform",
+  "seed": 6675803
+}

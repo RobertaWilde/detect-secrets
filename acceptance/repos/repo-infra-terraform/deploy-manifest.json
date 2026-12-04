@@ -1,0 +1,11 @@
+{
+  "deployment": "infra-platform",
+  "bucket": "json-assets-QsN7ErdYJSzEb-yL6ptJeEuVMedq-q97jQ",
+  "cluster_name": "json-eks-A7Jpnjmq-hViL6dbn-iNeT5EiH3FZz",
+  "checksum": "d2948a0cc9cc5990f472fcc1f90601674fa49be4bfffc1f8b41e8a41b33a056e",
+  "etag": "3245c2c5ab1793fbfd65d736d5140b9a",
+  "commit_sha": "b131f07f6fe310aaa114b94ee66954304adb3021",
+  "image_digest": "674603d0992bb0a8fec18c78476172de2530a09002e3d285fe7bd9836c467cc5",
+  "topic_name": "json-topic-Kk9PgupwXuXhnyunzJmnXygpLyUw",
+  "config_blob": "LuP-0yg4SUvIUKPZO2IhXf13Tgt3tksRvr8sOeMu4mZp3xNN4IGUBlqz"
+}

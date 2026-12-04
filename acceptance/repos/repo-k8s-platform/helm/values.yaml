@@ -1,0 +1,23 @@
+replicaCount: 3
+image:
+  repository: registry.example.invalid/platform
+  tag: 1.4.2
+resources: {}
+config:
+  bucket: "bucket-3tcpPwnHMZV7NwyFqPF8ULWi8S9Ck4"
+  clusterName: "cluster-name--9m8GeDAgBsQNQiAEgQgMpdu6zY4Mt"
+  namespace: "namespace-FyYwXcBkDthGmjcGV8SMt56FrvbU6P"
+  topicName: "topic-name-yip6mJUGSCnWjLuemJ7JD_Jg6RuXAJ"
+  queueName: "queue-name-2u5RB9MzNbsRCFC7TGKHsKaL4LF_ui"
+  tableName: "table-name-EgAC7SdMvTpQdifrhT4gGEzbmayaHX"
+  indexName: "index-name-tVQCnwSLaPm7wb58L7dCF7f6ad9gEd"
+  serviceName: "service-name-mdYtKDxA2LYKsX2qWna6vjE6uwKFQv"
+  randomSuffix: "random-suffix-NcP_tw4c3wChhXfdnxjpcKTiri7gvu"
+  resourcePrefix: "resource-prefix-2mHAeGedzYvj-9YXzx_4TQePFvmVA_"
+  deploymentName: "deployment-name-MZJ6pAVAPMD2KkVX7-taThcndrDCP8"
+  checksum: "21285a5b51ec314ad8537dbfc5071418"
+  imageDigest: "0af69d6bdd43b8f45693e44c5b5e398289a8e280185180416da16acb52a72a04"
+  commitSha: "9c460c9df99b9ea72dc371a2997e64c5154cdc1b"
+  etag: "0679e984b80c6ed635fd46f91a6f89f4"
+  configBlob: "Q6tWe47jj2Mdnwl4-CQyYmJXepEAZv0wrzuN_t1ndwuF9DtJoW73Hv5e"
+  integrity: "sha256-l__hp0hrwYZqkEYowXObP4C5LA1K5AktjeM11Grz0ATy"

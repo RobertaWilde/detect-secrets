@@ -1,0 +1,635 @@
+{
+  "benign_high_entropy": [
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-001",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-kSC-CsbaSUXvr56F6ahzN_Mt49vHXMAj"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-002",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "eb0a3195351ab99983cf480f5956bec8"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-003",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-KWUS2shKrstvuvWLhneHS9tujRZkH_Ja"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-004",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "01e9f4219e46267fd928919dd298f24e"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-005",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-KD2aprGY33kWm4ckhFzcQWWfK2PVaDAM"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-006",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "0e8a005725198707099da9de763eafbe"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-007",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-5dNx6yEYf8J3wicHULz9Bm9UAvN5hgyd"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-008",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "ba83d7281e690ce645092c530eb3e191"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-009",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-2C5s99shcBMEum68VJPwwuusgrfQ_9RT"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-010",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "f23495c095e8eda226ec1c3f682e6537"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-011",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-R7ViCHA-ggryhrsNnq-Mbh8HB3bN9gVm"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-012",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "65eb217c7e0817de730ba7563c1695f2"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-013",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-abwJYKSXKtaPsNTZbLTCDGA6RgTKy_Lk"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-014",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "60538d94bb8ab25be21a557cf0245e9d"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-015",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-VQLhnPpdpiMnwVyErH57jfHjJb8Qkzi2"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-016",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "990e4e84032f418516244df926a6f6b1"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-017",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-TezxckGbN4rG4kGWgqtri2GMfnhBpuqy"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-018",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "0d50c93efc884723a58968ba9ac9e6a3"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-019",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-DZwAnH7NZSCxRu6WuxZGNhkV3JnPs7Qr"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-020",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "eb036e1474c3ac86fddc0ddcec07e747"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-021",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-jjFhaVCn-rkFD83ngGN2VvX7Hg45yzyy"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-022",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "71252dacc2013ffc55772e196821c067"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-023",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-5tixLyLPHeuiKPumW7b-CQqS2nUBTntr"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-024",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "a3d3fd0c2a994876e246d73144d87e41"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-025",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-Ur8xzudf4TCUZCKZ3AzG7wMKiTDhYpts"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-026",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "107644faa4ef53e3c5a94566ee89a22a"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-027",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-36fLKLYAyBSXGdfKeUDa7iUWnZGzkR9k"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-028",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "50ce882a012c14d5486db0c2404efcb6"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-029",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-iWEv2xtBbb4NgWjWDceUeMSUVgkSjW8W"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-030",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "0ef91fe090c1a84e0a4b66d6fe9201bf"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-031",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-q9XL4_gk9zFSCBEmd9Q6wgwCRRM8nzBn"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-032",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "57d3adab755418f7f0717fcc96bcef44"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-033",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-_iPHLqnLy4iC5R6YbZt_wq8jGJG4Ci2c"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-034",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "ad655361c3665064a9880410ba0049ca"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-035",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-BSn8258Bga9L6Dbupr5zZCG693D8tphv"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-036",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "422c938554e00fb060f77196d079ec7a"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-037",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-AH4bPub9gFKGFaL8w77UDFJjkBFqU795"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-038",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "d4d3fbacffd03bb8716b111d9639191f"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-039",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-F8ug8BAts_t9dncCD4SmewYdYVXSbST5"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-040",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "509417ce213e23a6e2a7176d62867dcf"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-041",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-JFMrSam4EEAUu96nfdZ54caVXdzj9UW4"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-042",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "a8f5ad605aa043e01cc6fa3d9aec895c"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-043",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-sxVw8V5wv4MQeeHkwxtC-RHJDR3WyBQw"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-044",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "341cdb33f5a5de3e61f02976246efb51"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-045",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-ZR_QY57jaFTHcnSeeAEDjtSpe5y2drvg"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-046",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "1d08cb3b28c20c77b6f70def196c0b29"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "buckets.tf",
+      "id": "benign-047",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "acme-assets-EXjFWi8LwtnHMXJfhwHy-vhJsHA7qBph"
+    },
+    {
+      "archetype": "random-hex-suffix",
+      "field": "RandomId",
+      "file": "buckets.tf",
+      "id": "benign-048",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "f58c0fa80a3b8ff190e38535e7c2c1b3"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "clusters.tf",
+      "id": "benign-049",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "cluster-name-6WHSbNQZ4g9QKykq8bHvgEtMzZKYCr"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster",
+      "file": "clusters.tf",
+      "id": "benign-050",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "cluster-w59tfRCnfPyMWHeFg4WQj5gHqTBVhA"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace",
+      "file": "clusters.tf",
+      "id": "benign-051",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "namespace-GCvMC5S-KX4LhyNdVJ_kcNet5Q7Td6"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "clusters.tf",
+      "id": "benign-052",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "topic-name-vmxWVe3f4T9JXvnehQmP5vwUAMwnBr"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "queue_name",
+      "file": "clusters.tf",
+      "id": "benign-053",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "queue-name-wsvcqk_fF9_5pxN4NpBtYJ6QDb5LDn"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "table_name",
+      "file": "clusters.tf",
+      "id": "benign-054",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "table-name-D-XbQNqC_YkUVDUxwErySLiB7qunip"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "index_name",
+      "file": "clusters.tf",
+      "id": "benign-055",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "index-name-j-KNj_st5-TMaqzMmgieSwzTtCZsk5"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "service_name",
+      "file": "clusters.tf",
+      "id": "benign-056",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "service-name-7mj4-eaK_d_zvXwvTxkpCaWitsH-j8"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "role_name",
+      "file": "clusters.tf",
+      "id": "benign-057",
+      "rule_hint": "terraform-resource-identifiers",
+      "value": "role-name-E8w55-7VKQZxLY38RhE-2a76_-R5KQ"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "artifact_checksum",
+      "file": "artifacts.tf",
+      "id": "benign-058",
+      "rule_hint": "content-digest-fields",
+      "value": "5f6ecbcd809c8b35de7450c8fd2bf94649d696c6c08a99dcb0ed4d187a5be790"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "artifact_sha256",
+      "file": "artifacts.tf",
+      "id": "benign-059",
+      "rule_hint": "content-digest-fields",
+      "value": "cef78755b30870468536f2c5be8e02fe4bc77805eb575acdd451437837d7b97f"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "release_commit",
+      "file": "artifacts.tf",
+      "id": "benign-060",
+      "rule_hint": "content-digest-fields",
+      "value": "d4cb3f9ea6b040ae9f41e77328b556e8bfe1df42"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "image_digest",
+      "file": "artifacts.tf",
+      "id": "benign-061",
+      "rule_hint": "content-digest-fields",
+      "value": "fb2d7d2206291a641caf2b76556471002ad3482bcb332c0f88888721b99ee810"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "artifacts.tf",
+      "id": "benign-062",
+      "rule_hint": "content-digest-fields",
+      "value": "80dd4d6b55eb02f46a465d0f25aaf362"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "content_hash",
+      "file": "artifacts.tf",
+      "id": "benign-063",
+      "rule_hint": "content-digest-fields",
+      "value": "071777f3c42297ca0c4193804eea06d06d3a9fd7"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "deploy-manifest.json",
+      "id": "benign-064",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "json-assets-QsN7ErdYJSzEb-yL6ptJeEuVMedq-q97jQ"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "deploy-manifest.json",
+      "id": "benign-065",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "json-eks-A7Jpnjmq-hViL6dbn-iNeT5EiH3FZz"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "deploy-manifest.json",
+      "id": "benign-066",
+      "rule_hint": "content-digest-fields",
+      "value": "d2948a0cc9cc5990f472fcc1f90601674fa49be4bfffc1f8b41e8a41b33a056e"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "deploy-manifest.json",
+      "id": "benign-067",
+      "rule_hint": "content-digest-fields",
+      "value": "3245c2c5ab1793fbfd65d736d5140b9a"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": "deploy-manifest.json",
+      "id": "benign-068",
+      "rule_hint": "content-digest-fields",
+      "value": "b131f07f6fe310aaa114b94ee66954304adb3021"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "image_digest",
+      "file": "deploy-manifest.json",
+      "id": "benign-069",
+      "rule_hint": "content-digest-fields",
+      "value": "674603d0992bb0a8fec18c78476172de2530a09002e3d285fe7bd9836c467cc5"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "deploy-manifest.json",
+      "id": "benign-070",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "json-topic-Kk9PgupwXuXhnyunzJmnXygpLyUw"
+    },
+    {
+      "archetype": "encoded-config-blob",
+      "field": "config_blob",
+      "file": "deploy-manifest.json",
+      "id": "benign-071",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "LuP-0yg4SUvIUKPZO2IhXf13Tgt3tksRvr8sOeMu4mZp3xNN4IGUBlqz"
+    }
+  ],
+  "description": "Terraform/JSON infrastructure repo with generated resource names and digests.",
+  "generator": "acceptance/build_fixtures.py",
+  "note": "Synthetic fixtures. Values are not real credentials.",
+  "real_secrets": [
+    {
+      "expected_plugin": "AWSKeyDetector",
+      "field": "aws_access_key_id",
+      "file": "terraform.tfvars",
+      "id": "real-072",
+      "kind": "aws-access-key-id",
+      "value": "AKIAFAKEACCESSKEY0"
+    },
+    {
+      "expected_plugin": "AWSKeyDetector",
+      "field": "aws_secret_access_key",
+      "file": "terraform.tfvars",
+      "id": "real-073",
+      "kind": "aws-secret-access-key",
+      "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+    },
+    {
+      "expected_plugin": "KeywordDetector",
+      "field": "api_key",
+      "file": "terraform.tfvars",
+      "id": "real-074",
+      "kind": "generic-api-key",
+      "value": "9gEJERv2bgJjCJNRfm6Wbqkhc4DTxaXG4vEcHTeF"
+    },
+    {
+      "expected_plugin": "KeywordDetector",
+      "field": "database_password",
+      "file": "credentials.auto.tfvars",
+      "id": "real-075",
+      "kind": "database-password",
+      "value": "JnTbuYYBXNpSACekqu8rfJ3DzuzeCh9e"
+    },
+    {
+      "expected_plugin": "GitHubTokenDetector",
+      "field": "github_token",
+      "file": "providers.tf",
+      "id": "real-076",
+      "kind": "github-token",
+      "value": "ghp_fake-local-test-token"
+    },
+    {
+      "expected_plugin": "JwtTokenDetector",
+      "field": "jwt",
+      "file": "service.jwt",
+      "id": "real-077",
+      "kind": "jwt",
+      "value": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiYWNjZXB0YW5jZS1maXh0dXJlIiwgImlzcyI6ICJkZXRlY3Qtc2VjcmV0cy10ZXN0IiwgImV4cCI6IDQxMDI0NDQ4MDB9.50BVD9BlDtYU1uw2iqMVaVvDscwhjzjJxXFhjpWdh9Y"
+    },
+    {
+      "expected_plugin": "PrivateKeyDetector",
+      "field": "private_key",
+      "file": "certs/server.key",
+      "id": "real-078",
+      "kind": "private-key-marker",
+      "value": "-----BEGIN OPENSSH PRIVATE KEY-----"
+    }
+  ],
+  "repo": "repo-infra-terraform",
+  "seed": 6675801
+}

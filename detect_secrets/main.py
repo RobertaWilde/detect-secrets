@@ -4,6 +4,7 @@ import sys
 from typing import List
 from typing import Optional
 
+from .calibration.report import write_calibration_report
 from . import audit
 from .core import baseline
 from .core import plugins
@@ -87,6 +88,10 @@ def handle_scan_action(args: argparse.Namespace) -> None:
         baseline.save_to_file(secrets, args.baseline_filename)
     else:
         print(json.dumps(baseline.format_for_output(secrets, is_slim_mode=args.slim), indent=2))
+
+    calibration_report = getattr(args, 'calibration_report', None)
+    if calibration_report:
+        write_calibration_report(calibration_report, secrets)
 
 
 def scan_adhoc_string(line: str) -> str:

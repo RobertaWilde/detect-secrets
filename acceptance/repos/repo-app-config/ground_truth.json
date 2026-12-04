@@ -1,0 +1,715 @@
+{
+  "benign_high_entropy": [
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "config/config.yaml",
+      "id": "benign-001",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "bucket-4RF93NmT5RupNRAiq7GFfsxCA3bkQf79"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket_name",
+      "file": "config/config.yaml",
+      "id": "benign-002",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "bucket-name-Mxzk4xJX8NRw3rQFVTYfCE84PTu4tAwr"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "config/config.yaml",
+      "id": "benign-003",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "cluster-name-jcA9KwsVnL5tJhHfTy2Zf6nDeFm5bJ7T"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace",
+      "file": "config/config.yaml",
+      "id": "benign-004",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "namespace-VyzRe7Hbjy-_vZpMEgiptqQ6jByZyczm"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace_name",
+      "file": "config/config.yaml",
+      "id": "benign-005",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "namespace-name-K7NbftFAWQTakyFdETPMWsMWgmFvkDJZ"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "config/config.yaml",
+      "id": "benign-006",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "topic-name-tG-gybDHXYKQpibasNXJym7K9E_-guF-"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "queue_name",
+      "file": "config/config.yaml",
+      "id": "benign-007",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "queue-name-ffqeVyyFz2NenL6pB4Ffc5uqLSMyVqaC"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "table_name",
+      "file": "config/config.yaml",
+      "id": "benign-008",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "table-name-HDLDT7-Ahb-xn2H5JQWGcjiFWWekPVut"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "index_name",
+      "file": "config/config.yaml",
+      "id": "benign-009",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "index-name-beuXRT3CZCZt7Tsbw_pBbiPyLEcB_-FA"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "service_name",
+      "file": "config/config.yaml",
+      "id": "benign-010",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "service-name-Rfijz8upbbfd5zcnBbzkbf3tiV8pzuZt"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "deployment_name",
+      "file": "config/config.yaml",
+      "id": "benign-011",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "deployment-name-ZJV6iJdX7Y8_zeGmrvj3Cfx7xp3Upt3n"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "pod_name",
+      "file": "config/config.yaml",
+      "id": "benign-012",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "pod-name-kSJSijRTsC-2zsAu9r8GiyzBzdmkpT-D"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "container_name",
+      "file": "config/config.yaml",
+      "id": "benign-013",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "container-name-GM3xbKtjkxvVV2HLue8e4BFaspZaAbet"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "workload_name",
+      "file": "config/config.yaml",
+      "id": "benign-014",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "workload-name-m-y_2j2k-KHnrGpLCY4mN68RtNM-49r4"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "config/config.yaml",
+      "id": "benign-015",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "random-suffix-ALC2JAXKHhm2nw9gxFbqi7CMFds-DAkF"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "unique_suffix",
+      "file": "config/config.yaml",
+      "id": "benign-016",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "unique-suffix-H89d-cyN3LdMGVUix9nV-KVF22MHxBsx"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "name_prefix",
+      "file": "config/config.yaml",
+      "id": "benign-017",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "name-prefix-Qyhw8Et55mvhcHKTnjCRrX2j3JxyxBvg"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resource_prefix",
+      "file": "config/config.yaml",
+      "id": "benign-018",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "resource-prefix--8Y9M4B4tGx8gp9Jt-HrmNveZAaURSrP"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "generated_name",
+      "file": "config/config.yaml",
+      "id": "benign-019",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "generated-name-dzMWURXaYu3sicmNADs6asqeYVYd7pCT"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resource_name",
+      "file": "config/config.yaml",
+      "id": "benign-020",
+      "rule_hint": "yaml-json-k8s-config-identifiers",
+      "value": "resource-name-cfrvjCv8TZdNGN_PgpUmvD7utDUaiCya"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "config/config.yaml",
+      "id": "benign-021",
+      "rule_hint": "content-digest-fields",
+      "value": "c84d147a62c460996cb402a497c0320b654946df661d35a926833fe627ca927e"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "digest",
+      "file": "config/config.yaml",
+      "id": "benign-022",
+      "rule_hint": "content-digest-fields",
+      "value": "0d6b40c3438415435bd837c1f470f687716270aaf02d1d6eb101928fe38c163e"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "config/config.yaml",
+      "id": "benign-023",
+      "rule_hint": "content-digest-fields",
+      "value": "d189bd09fe71c777716d998e7de31df6"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": "config/config.yaml",
+      "id": "benign-024",
+      "rule_hint": "content-digest-fields",
+      "value": "571dc8e9167eb386a63d27d159bf141204d3a694"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "image_digest",
+      "file": "config/config.yaml",
+      "id": "benign-025",
+      "rule_hint": "content-digest-fields",
+      "value": "fe566b143e1bdce6140c9e2c17a1416d33cf61bb8c7dc054815555229ac91a3b"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "content_hash",
+      "file": "config/config.yaml",
+      "id": "benign-026",
+      "rule_hint": "content-digest-fields",
+      "value": "35c41ee8055b62da05436b9a221e94cef4fc2e68"
+    },
+    {
+      "archetype": "encoded-config-blob",
+      "field": "config_blob",
+      "file": "config/config.yaml",
+      "id": "benign-027",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "wP1CqzUSKumZEvWiwJFBx6JZWEuIdX2fXoE1y8D27ViOA7f83bBwFp4W"
+    },
+    {
+      "archetype": "encoded-integrity",
+      "field": "integrity",
+      "file": "config/config.yaml",
+      "id": "benign-028",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "sha256-pBR6zbUdIfBgrVBscEacq8gW8OUKbdbUrbSaInUMDxPQ"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket_name",
+      "file": ".env",
+      "id": "benign-029",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "bucket-name-BF9M4-Jnrk_8y9N8SQCWfjgXetXzwe"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "redis_cluster_name",
+      "file": ".env",
+      "id": "benign-030",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "redis-cluster-name-ufg3CH4aFKN3Nd9hhqyR6kCnep_F52"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "kafka_topic_name",
+      "file": ".env",
+      "id": "benign-031",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "kafka-topic-name-s4g5KtvNk8g_Ufy8Fp-sEyPJw382rY"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "sqs_queue_name",
+      "file": ".env",
+      "id": "benign-032",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "sqs-queue-name-ST8i4pbS_zZZq8ab-VF-CyJSCnFYkB"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "dynamo_table_name",
+      "file": ".env",
+      "id": "benign-033",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "dynamo-table-name-AquTSStzNe4_ziqH2sS86aDww-qpBF"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "search_index_name",
+      "file": ".env",
+      "id": "benign-034",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "search-index-name-LY3hAkz9Wc4mrTspcc-mA8zu3FZH2R"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "app_namespace",
+      "file": ".env",
+      "id": "benign-035",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "app-namespace-Rm3G2AMJKkH6B_ZXECxZnwqweAM_4A"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "service_name",
+      "file": ".env",
+      "id": "benign-036",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "service-name-tvg5wXijCyeaxeWr5Ls_r3NP62TED5"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": ".env",
+      "id": "benign-037",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "random-suffix-BGDwntMfGApukaPFXW_cgF5UsfaE6z"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resource_prefix",
+      "file": ".env",
+      "id": "benign-038",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "resource-prefix-khKKMzUKsGH5aSbj5uAWFjjjVEUwif"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "deployment_name",
+      "file": ".env",
+      "id": "benign-039",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "deployment-name-hfpA4MudHmuUSDgF6Z7mvEta7e_w6-"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "pod_name",
+      "file": ".env",
+      "id": "benign-040",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "pod-name-gpGcJRhGWFBEhik8UaqiszCu7SwRh-"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": ".env",
+      "id": "benign-041",
+      "rule_hint": "content-digest-fields",
+      "value": "d7ccc0200c366184a7dc8838f02d6fdd93b21055"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "config/app.ini",
+      "id": "benign-042",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "bucket-nHsugHXkVJR9cMK8XWKPV-tCJdzkjhBY"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "config/app.ini",
+      "id": "benign-043",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "cluster-name-NsFu2im5Y7AH5T-zezeHTRNwDLPRbN"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "config/app.ini",
+      "id": "benign-044",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "topic-name-ry97g22ymb_CADq_eRiwA9US7nAv"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "queue_name",
+      "file": "config/app.ini",
+      "id": "benign-045",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "queue-name-MRAJaDiHG3ckVM2DiaVQ8yg5XQA6"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "table_name",
+      "file": "config/app.ini",
+      "id": "benign-046",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "table-name-_fWvTHAqy3KyBV3eZhGwK_zCnF7n"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "index_name",
+      "file": "config/app.ini",
+      "id": "benign-047",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "index-name-JJ5-vySmP8mqFF-mCJE7xVy8_NED"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace",
+      "file": "config/app.ini",
+      "id": "benign-048",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "namespace-PLt-YDq4753a7GV3nf2yDUvyhU"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "config/app.ini",
+      "id": "benign-049",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "random-suffix-B3-LyL4jKbKkEwDWFCZcu9wTSPc6LTPM"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "checksum",
+      "file": "config/app.ini",
+      "id": "benign-050",
+      "rule_hint": "content-digest-fields",
+      "value": "0f6acc16c7b467b193f7276d14e6d466167f20a0cb233635e30f83fb836dc140"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket.name",
+      "file": "config/app.properties",
+      "id": "benign-051",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "bucket-name-VZu4MeXExwRFrp79beVDRgKPYG8j"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster.name",
+      "file": "config/app.properties",
+      "id": "benign-052",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "cluster-name-26Um-mSCYn7AtEnqtH2rSsUiT-Sg"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic.name",
+      "file": "config/app.properties",
+      "id": "benign-053",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "topic-name-wvZ6pj2_MRxkZrrbS8Ddeb5uYf8S"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "queue.name",
+      "file": "config/app.properties",
+      "id": "benign-054",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "queue-name-XBJM34KGaDaxKvVzLTbnCyTez_eX"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "table.name",
+      "file": "config/app.properties",
+      "id": "benign-055",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "table-name-f6jtfmHp6tLpsqhisxHxj4H7pUdL"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "index.name",
+      "file": "config/app.properties",
+      "id": "benign-056",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "index-name-baB5gDUPzLKnhUrtmsiQaKUbPnNT"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace.name",
+      "file": "config/app.properties",
+      "id": "benign-057",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "namespace-name-3tcLhy-thz9ezp73dYjQ3dfbUdY3"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "service.name",
+      "file": "config/app.properties",
+      "id": "benign-058",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "service-name-dCaR6Rk3sJjRFe5PptmUkwYQzu-z"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "app.etag",
+      "file": "config/app.properties",
+      "id": "benign-059",
+      "rule_hint": "content-digest-fields",
+      "value": "7a3b61dd1589af4fad3dd3781c9391ff"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket",
+      "file": "config/app.toml",
+      "id": "benign-060",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "bucket-eCHsHHyykzAAX46TvFXvNParSPzey3"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "config/app.toml",
+      "id": "benign-061",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "cluster-name-5EUUi_jSavRunkgAGyJjDvNzsCin7n"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "topic_name",
+      "file": "config/app.toml",
+      "id": "benign-062",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "topic-name-_c5KdbXYhPYxsLriLWdxvVuLfXvXyM"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "config/app.toml",
+      "id": "benign-063",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "random-suffix-8wJs76Q8caaEnXuEQi-cwyfpi2DYev"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resource_prefix",
+      "file": "config/app.toml",
+      "id": "benign-064",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "resource-prefix-ETPckzn-WEDZEurfVgAwmPy9yQ2uz6"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "namespace",
+      "file": "config/app.toml",
+      "id": "benign-065",
+      "rule_hint": "properties-env-ini-toml-identifiers",
+      "value": "namespace-Ma7r7vTPQaa2uZFRL4CbXf4ztXQWnA"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "image_digest",
+      "file": "config/app.toml",
+      "id": "benign-066",
+      "rule_hint": "content-digest-fields",
+      "value": "b8e5878134b929b80978ec9b62d2873127fd62c5f83275c66700ad9776b72534"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket_name",
+      "file": "src/settings.py",
+      "id": "benign-067",
+      "rule_hint": "source-code-config-constants",
+      "value": "py-assets-__wSh3yPddCxM58VTbrdy5LxjvZM9Kwc"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "src/settings.py",
+      "id": "benign-068",
+      "rule_hint": "source-code-config-constants",
+      "value": "py-eks-CXTuyRkq7ieFwnB6ptWrEr-iGqkjUE"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "resource_name",
+      "file": "src/settings.py",
+      "id": "benign-069",
+      "rule_hint": "source-code-config-constants",
+      "value": "py-service-_5cKZ9W5vdT3_ajti-KgYAMcyfQy7w"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "random_suffix",
+      "file": "src/settings.py",
+      "id": "benign-070",
+      "rule_hint": "source-code-config-constants",
+      "value": "tbNBVZSJT7wyY2iUNX2w7edQv_LmbnEQ"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": "src/settings.py",
+      "id": "benign-071",
+      "rule_hint": "content-digest-fields",
+      "value": "f30b328f17aec8b4e1255e79d1ff13917102b7be"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "image_digest",
+      "file": "src/settings.py",
+      "id": "benign-072",
+      "rule_hint": "content-digest-fields",
+      "value": "10e8344eeca71becbcdb37070bbc5502e7ce7a09cee91445e7e62a877fbaeab7"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "artifact_checksum",
+      "file": "src/settings.py",
+      "id": "benign-073",
+      "rule_hint": "content-digest-fields",
+      "value": "b9018963914d63290d6e36fb91a8ef4e0c865f769c61d313e480b2940202e452"
+    },
+    {
+      "archetype": "encoded-config-blob",
+      "field": "config_blob",
+      "file": "src/settings.py",
+      "id": "benign-074",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "DFlw5AKoBecRiCwMf0zBG6uYo6B-kEcsAOsNkEpasRzfVBcZdsNICQj9"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "bucket_name",
+      "file": "config/build.config.js",
+      "id": "benign-075",
+      "rule_hint": "source-code-config-constants",
+      "value": "bucket-name-x4EK2qQD7hWBsemzLH69utuhhgfyVQ-j"
+    },
+    {
+      "archetype": "generated-resource-name",
+      "field": "cluster_name",
+      "file": "config/build.config.js",
+      "id": "benign-076",
+      "rule_hint": "source-code-config-constants",
+      "value": "cluster-name-3NkAUS7GmwMHuJiM3QumtxJskCvTMW"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "commit_sha",
+      "file": "config/build.config.js",
+      "id": "benign-077",
+      "rule_hint": "content-digest-fields",
+      "value": "60db96b7a0c54ce79d2c83594731105c86cd5ff2"
+    },
+    {
+      "archetype": "content-digest",
+      "field": "etag",
+      "file": "config/build.config.js",
+      "id": "benign-078",
+      "rule_hint": "content-digest-fields",
+      "value": "10805a7bf361170740d1b8333ed0a951"
+    },
+    {
+      "archetype": "encoded-config-blob",
+      "field": "config_blob",
+      "file": "config/build.config.js",
+      "id": "benign-079",
+      "rule_hint": "encoded-config-blob-fields",
+      "value": "HfENNaEyQeKI2HfhfXRAJsZ5kozT8B069M55NX00jbQdwch1mFfF5LZU"
+    }
+  ],
+  "description": "Python/JS application with YAML/ENV/INI/TOML/JSON configuration.",
+  "generator": "acceptance/build_fixtures.py",
+  "note": "Synthetic fixtures. Values are not real credentials.",
+  "real_secrets": [
+    {
+      "expected_plugin": "KeywordDetector",
+      "field": "DATABASE_PASSWORD",
+      "file": ".env.production",
+      "id": "real-080",
+      "kind": "database-password",
+      "value": "g-b3ehrGf66vCi9_MrTwn7-2sD-FBpiA3yJa"
+    },
+    {
+      "expected_plugin": "OpenAIDetector",
+      "field": "OPENAI_API_KEY",
+      "file": ".env.production",
+      "id": "real-081",
+      "kind": "openai-token",
+      "value": "sk-fake-local-test-key"
+    },
+    {
+      "expected_plugin": "GitHubTokenDetector",
+      "field": "github_token",
+      "file": "config/config.yaml",
+      "id": "real-082",
+      "kind": "github-token",
+      "value": "ghp_fake-local-test-token"
+    },
+    {
+      "expected_plugin": "SlackDetector",
+      "field": "slack_webhook",
+      "file": "config/config.yaml",
+      "id": "real-083",
+      "kind": "slack-webhook",
+      "value": "https://hooks.slack.com/services/FAKE/FAKE/FAKEWEBHOOK"
+    },
+    {
+      "expected_plugin": "StripeDetector",
+      "field": "stripe_key",
+      "file": "config/app.ini",
+      "id": "real-084",
+      "kind": "stripe-key",
+      "value": "sk_live_fake_local_test"
+    },
+    {
+      "expected_plugin": "KeywordDetector",
+      "field": "API_KEY",
+      "file": "src/settings.py",
+      "id": "real-085",
+      "kind": "generic-api-key",
+      "value": "9Rw3X9dfd_HD_z38-cZWE76EJvSPbxuuzPauQRqcTBpe"
+    },
+    {
+      "expected_plugin": "KeywordDetector",
+      "field": "client_secret",
+      "file": "config/app.toml",
+      "id": "real-086",
+      "kind": "client-secret",
+      "value": "d8GiX4xfVBGYC3zXjMGdJGMTc-JgdxDuD3sAJtXA"
+    },
+    {
+      "expected_plugin": "JwtTokenDetector",
+      "field": "jwt",
+      "file": "src/auth_token.py",
+      "id": "real-087",
+      "kind": "jwt",
+      "value": "eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAiYWNjZXB0YW5jZS1maXh0dXJlIiwgImlzcyI6ICJkZXRlY3Qtc2VjcmV0cy10ZXN0IiwgImV4cCI6IDQxMDI0NDQ4MDB9.ACzBcWWOrhRY-lxZnph4gj45fY4znfWg4wfbIE1aq7I"
+    },
+    {
+      "expected_plugin": "PrivateKeyDetector",
+      "field": "private_key",
+      "file": "keys/signing.pem",
+      "id": "real-088",
+      "kind": "private-key-marker",
+      "value": "-----BEGIN OPENSSH PRIVATE KEY-----"
+    }
+  ],
+  "repo": "repo-app-config",
+  "seed": 6675802
+}

@@ -7,8 +7,10 @@ from typing import Any
 from typing import cast
 from typing import Dict
 from typing import Generator
+from typing import Optional
 from typing import Set
 
+from ..calibration.rules import EntropyCalibrator
 from ..core.potential_secret import PotentialSecret
 from .base import BasePlugin
 from detect_secrets.util.code_snippet import CodeSnippet
@@ -17,7 +19,12 @@ from detect_secrets.util.code_snippet import CodeSnippet
 class HighEntropyStringsPlugin(BasePlugin, metaclass=ABCMeta):
     """Base class for string pattern matching."""
 
-    def __init__(self, charset: str, limit: float) -> None:
+    def __init__(
+        self,
+        charset: str,
+        limit: float,
+        calibration: Optional[Any] = None,
+    ) -> None:
         if limit < 0 or limit > 8:
             raise ValueError(
                 'The limit set for HighEntropyStrings must be between 0.0 and 8.0',
@@ -25,6 +32,12 @@ class HighEntropyStringsPlugin(BasePlugin, metaclass=ABCMeta):
 
         self.charset = charset
         self.entropy_limit = limit
+        # ``None`` (the default) preserves the legacy single-threshold behavior
+        # exactly. A calibrator enables context-grouped thresholds and records
+        # the basis of every decision.
+        self.calibrator: Optional[EntropyCalibrator] = EntropyCalibrator.coerce(
+            calibration,
+        )
 
         # We require quoted strings to reduce noise.
         # NOTE: We need this to be a capturing group, so back-reference can work.
@@ -60,14 +73,7 @@ class HighEntropyStringsPlugin(BasePlugin, metaclass=ABCMeta):
             # NOTE: We perform the limit filter at this layer (rather than analyze_string) so
             # that we can surface secrets that do not meet the limit criteria when
             # enable_eager_search=True.
-            return {
-                secret
-                for secret in (output or set())
-                if (
-                    self.calculate_shannon_entropy(cast(str, secret.secret_value)) >
-                    self.entropy_limit
-                )
-            }
+            return self._filter_by_entropy(filename, line, output or set())
 
         # This is mainly used for adhoc string scanning. As such, it's just bad UX to require
         # quotes around the expected secret. In these cases, we only try to search it without
@@ -78,6 +84,33 @@ class HighEntropyStringsPlugin(BasePlugin, metaclass=ABCMeta):
         # have failed to be caught with our configured limit.
         with self.non_quoted_string_regex(is_exact_match=False):
             return super().analyze_line(filename=filename, line=line, line_number=line_number)
+
+    def _filter_by_entropy(
+        self,
+        filename: str,
+        line: str,
+        secrets: Set[PotentialSecret],
+    ) -> Set[PotentialSecret]:
+        """Apply the configured entropy cutoff, optionally context-calibrated."""
+        accepted: Set[PotentialSecret] = set()
+        for secret in secrets:
+            value = cast(str, secret.secret_value)
+            if self.calibrator is None:
+                if self.calculate_shannon_entropy(value) > self.entropy_limit:
+                    accepted.add(secret)
+                continue
+
+            decision = self.calibrator.evaluate(
+                filename=filename,
+                line=line,
+                value=value,
+                plugin=self,
+            )
+            if decision.passes:
+                secret.calibration = decision.basis()
+                accepted.add(secret)
+
+        return accepted
 
     def calculate_shannon_entropy(self, data: str) -> float:
         """Returns the entropy of a given string.
@@ -100,6 +133,15 @@ class HighEntropyStringsPlugin(BasePlugin, metaclass=ABCMeta):
             # This is the best we can do, since we don't have the raw value to process.
             return 'True'
 
+        if secret.calibration:
+            # Adhoc scans re-instantiate a default plugin for formatting, but the
+            # calibration basis travels on the secret itself.
+            basis = secret.calibration
+            return (
+                f'True  ({basis["entropy"]} > {basis["effective_limit"]} '
+                f'[{basis["group"]}])'
+            )
+
         entropy = round(self.calculate_shannon_entropy(secret.secret_value), 3)
         if entropy < self.entropy_limit:
             return f'False ({entropy})'
@@ -107,10 +149,13 @@ class HighEntropyStringsPlugin(BasePlugin, metaclass=ABCMeta):
         return f'True  ({entropy})'
 
     def json(self) -> Dict[str, Any]:
-        return {
+        result: Dict[str, Any] = {
             **super().json(),
             'limit': self.entropy_limit,
         }
+        if self.calibrator is not None:
+            result['calibration'] = self.calibrator.config_for_serialization()
+        return result
 
     @contextmanager
     def non_quoted_string_regex(self, is_exact_match: bool = True) -> Generator[None, None, None]:
@@ -141,7 +186,7 @@ class Base64HighEntropyString(HighEntropyStringsPlugin):
     """Scans for random-looking base64 encoded strings."""
     secret_type = 'Base64 High Entropy String'
 
-    def __init__(self, limit: float = 4.5) -> None:
+    def __init__(self, limit: float = 4.5, calibration: Optional[Any] = None) -> None:
         super().__init__(
             charset=(
                 string.ascii_letters
@@ -151,6 +196,7 @@ class Base64HighEntropyString(HighEntropyStringsPlugin):
                 + '='  # Padding
             ),
             limit=limit,
+            calibration=calibration,
         )
 
 
@@ -159,10 +205,11 @@ class HexHighEntropyString(HighEntropyStringsPlugin):
 
     secret_type = 'Hex High Entropy String'
 
-    def __init__(self, limit: float = 3.0) -> None:
+    def __init__(self, limit: float = 3.0, calibration: Optional[Any] = None) -> None:
         super().__init__(
             charset=string.hexdigits,
             limit=limit,
+            calibration=calibration,
         )
 
     def calculate_shannon_entropy(self, data: str) -> float:

@@ -30,6 +30,7 @@ class PotentialSecret:
         line_number: int = 0,
         is_secret: Optional[bool] = None,
         is_verified: bool = False,
+        calibration: Optional[Dict[str, Any]] = None,
     ) -> None:
         """
         :param type: human-readable secret type, defined by the plugin
@@ -47,6 +48,11 @@ class PotentialSecret:
         self.set_secret(secret)
         self.is_secret = is_secret
         self.is_verified = is_verified
+
+        # Context-calibration basis for entropy plugins (rule ids, effective
+        # threshold, entropy, ...). ``None`` for stock/non-calibrated scans so
+        # baseline output stays byte-for-byte compatible.
+        self.calibration = calibration
 
         # If two PotentialSecrets have the same values for these fields,
         # they are considered equal. Note that line numbers aren't included
@@ -109,6 +115,9 @@ class PotentialSecret:
 
         if hasattr(self, 'is_secret') and self.is_secret is not None:
             attributes['is_secret'] = self.is_secret
+
+        if self.calibration is not None:
+            attributes['calibration'] = self.calibration
 
         return attributes
 

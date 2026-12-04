@@ -574,6 +574,35 @@ $ detect-secrets scan --only-allowlisted
 Want to write more custom logic to filter out false positives? Check out how to do this in
 our [filters documentation](docs/filters.md#Using-Your-Own-Filters).
 
+### Entropy Context Calibration
+
+The Base64/Hex entropy plugins traditionally apply one fixed entropy cutoff to every quoted
+string, which flags normal high-entropy configuration values (generated resource names,
+content digests, commit SHAs, encoded integrity blobs) as secrets. The optional context
+calibration layer groups thresholds by **file type/path** and **field name**, using a
+versioned, reviewable ruleset:
+
+```bash
+# Use the shipped ruleset (detect_secrets/calibration/default_rules.yaml)
+$ detect-secrets scan --calibration-rules
+
+# Use your own rules file and write the calibration basis for every finding
+$ detect-secrets scan --calibration-rules rules/entropy-calibration.yaml \
+                      --calibration-report calibration-basis.json
+```
+
+Each calibrated finding carries the matched rule ids, threshold group, computed entropy and
+effective cutoff (and the rules file SHA-256) in its baseline `calibration` block. A built-in
+credential-field safety net always keeps the stock cutoff for `password`/`token`/`api_key`/
+`secret`/`private_key`-style fields, and all adjustments only raise the bar for explicitly
+benign contexts, so calibrated scans are a monotonic subset of the stock entropy decisions.
+
+See [docs/entropy-calibration.md](docs/entropy-calibration.md) for the rules schema, baseline
+configuration and tuning guide, and
+[acceptance/README.md](acceptance/README.md) for the three-repository, labeled acceptance
+evaluation (199 stock false-positive findings reduced to 0 with all 25 planted real secrets
+still detected; evidence under `artifacts/acceptance/`).
+
 ## Extensions
 
 ### wordlist

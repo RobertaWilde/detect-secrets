@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: annotations
+  annotations:
+    checksum/config: "18199bf6bc0b5a4172f68ebc2785b93437f51524f3f106c6eb789e11b9d43380"
+    deployment-checksum: "a440d74b1f04571cd272d2c2e342e0b974ac1936c518112421daed0aba6e2fa5"

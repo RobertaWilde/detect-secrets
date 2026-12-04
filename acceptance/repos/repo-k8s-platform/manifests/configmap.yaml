@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+  namespace: platform-prod
+data:
+  bucket: "bucket-NmaUFeY4i5cg5tGJSAVdVJQJ9GgnNG"
+  bucket_name: "bucket-name-DwGFFMB8hnnt_HBhMmiM54p4c4PXi7"
+  cluster_name: "cluster-name-f85JHK5vHpYEPNjd8iTbyGwZCuvG3H"
+  namespace: "namespace-RcTDxFcwgHvw2sD83yj3C3zyJVwe6F"
+  namespace_name: "namespace-name-A2P9LECTSech-LbVbYTrHQYnZEfDG3"
+  topic_name: "topic-name-BXWwh2sqicGpFN9Zx4LSbBpfp4XSet"
+  queue_name: "queue-name-gdsYKtgmTVXDNtSuS_KSNbfn6rhnn7"
+  table_name: "table-name-ZKBVbB8Ldd7bsCgNyVjftQnjcqt_kW"
+  index_name: "index-name-aHdU_ZgeuuaFDAVbv4C2wMftMzR-dz"
+  service_name: "service-name-pJC5eaY4UpbHnguPLGuu9mQGeSjicu"
+  deployment_name: "deployment-name-uidgyPUdd6uzMeHjhBhd_UtaF-t9LH"
+  pod_name: "pod-name-B7BxidYStQGNui9q2P2MpCuYR9WKft"
+  container_name: "container-name-_GdzNhAVmyXgt7fzv_Pmw--PSTJx8H"
+  workload_name: "workload-name-AfQ6WBHvFP2Enmgh_BUs9pNNtvnPkV"
+  random_suffix: "random-suffix-WD-vwKvcB_brZuTixu2JD6ktDv4Fj3"
+  unique_suffix: "unique-suffix-R2jU_auyxyGVrzXA7CTEWzS-UptEQM"
+  name_prefix: "name-prefix-aGfXvxNcrfWfUbL9swZLjtytJ7zniU"
+  resource_prefix: "resource-prefix-Y2D-MeZe92f9jMMmAC-N7WFiZLf2Ep"
+  generated_name: "generated-name-fDqUjzxBfSD2VaHWXi4z3BBMEEcrBj"
+  resource_name: "resource-name-FNY27432y5xda4rBS6Xnvrty6a_zhX"
+  region_identifier: "region-identifier-c5FgNyakXwbGGqSM9eNNMQS-i5Wrpf"
+  zone_identifier: "zone-identifier-LDm6XSSAd_t5TaKtMV-cgKL4tuPWS8"
+  checksum: "068cd8076bb942eebc044bc070856ad1d3844a0023d630cc46336322e9cb587d"
+  config_checksum: "73562caaf7f11177175ebad40072c956cd5822902b6925944dcae73643e9c0a4"
+  etag: "e010b7ce1993363d71e138984ee4f590"
+  commit_sha: "a389e702991c7b719331b98752f0cc335c5fbb77"
+  image_digest: "2ef4970463d07e57eddce374ceec5261a665dd4a375c81fb36af246b68a3e82c"

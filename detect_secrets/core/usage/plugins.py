@@ -4,6 +4,7 @@ from typing import cast
 from typing import Iterable
 
 from .. import plugins
+from ...calibration.rules import DEFAULT_RULES_FILENAME
 from ...exceptions import InvalidFile
 from ...settings import get_settings
 from ..plugins.util import get_mapping_from_secret_type_to_class
@@ -27,6 +28,7 @@ def add_plugin_options(parent: argparse.ArgumentParser) -> None:
 
     _add_custom_plugins(parser)
     _add_custom_limits(parser)
+    _add_calibration_options(parser)
     _add_disable_flag(parser)
 
 
@@ -106,6 +108,32 @@ def _add_disable_flag(parser: argparse._ArgumentGroup) -> None:
     )
 
 
+def _add_calibration_options(parser: argparse._ArgumentGroup) -> None:
+    parser.add_argument(
+        '--calibration-rules',
+        metavar='<rules.yaml>',
+        nargs='?',
+        const='__builtin__',
+        default=None,
+        help=(
+            'Enable context-calibrated entropy thresholds with a reviewable '
+            'YAML/JSON ruleset (file type + field name threshold groups). '
+            'Pass a rules file path, or pass the flag without a value to use '
+            f'the shipped default ruleset ({DEFAULT_RULES_FILENAME}). '
+            'When omitted, the legacy single entropy limit is used.'
+        ),
+    )
+    parser.add_argument(
+        '--calibration-report',
+        metavar='<report.json>',
+        default=None,
+        help=(
+            'Write the calibration basis (matched rules, group, entropy and '
+            'effective threshold) for every reported finding to this JSON file.'
+        ),
+    )
+
+
 def parse_args(args: argparse.Namespace) -> None:
     if args.disable_plugin:
         # Flatten entry for easier parsing.
@@ -121,6 +149,8 @@ def parse_args(args: argparse.Namespace) -> None:
 
     if args.hex_limit:
         get_settings().plugins['HexHighEntropyString']['limit'] = args.hex_limit
+
+    _configure_calibration(args)
 
     if args.plugin:
         # Flatten entry for easier parsing.
@@ -144,3 +174,24 @@ def parse_args(args: argparse.Namespace) -> None:
                 }
                 for item in custom_plugins
             ])
+
+
+def _configure_calibration(args: argparse.Namespace) -> None:
+    rules_option = getattr(args, 'calibration_rules', None)
+    if not rules_option:
+        return
+
+    if rules_option == '__builtin__':
+        calibration_config = {'enabled': True, 'rules_file': None}
+    else:
+        rules_path = os.path.abspath(rules_option)
+        if not os.path.isfile(rules_path):
+            raise argparse.ArgumentTypeError(
+                f'Calibration rules file is not a valid file: {rules_option}',
+            )
+        calibration_config = {'enabled': True, 'rules_file': rules_path}
+
+    for classname in ('Base64HighEntropyString', 'HexHighEntropyString'):
+        get_settings().plugins.setdefault(classname, {})['calibration'] = (
+            calibration_config
+        )

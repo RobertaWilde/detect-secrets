@@ -1,0 +1,11 @@
+{
+  "platform": "k8s",
+  "bucket": "k8s-assets-qVpS88MpygDVpD6gKaiHCAd9ECynEera",
+  "cluster_name": "k8s-eks-6nvL2sgweBdbEBzFcF8KjBGxp-C6PY",
+  "checksum": "f581ba30967263f6c09eafb24baaadc6afb9c708b7a93926e013a944433974e8",
+  "etag": "efed210a5af3ac87dac346d81ddf0e1a",
+  "commit_sha": "3996a6e354714d66317bdfd376ca3bb46015894b",
+  "random_suffix": "5srkHNxdXRSrr6DRZ--MR2FmGE5q4BV9",
+  "config_blob": "aIO9jTSXOsH6dV65Q1sFkud8jeiL7ags5VayHpox7A23mnzcwKVTCYFX",
+  "topic_name": "k8s-topic-ieSecg5DwJ26jziYgHq5FnFaZf2R"
+}

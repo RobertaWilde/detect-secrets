@@ -38,6 +38,9 @@ setup(
         'detect_secrets': [
             'py.typed',
         ],
+        'detect_secrets.calibration': [
+            '*.yaml',
+        ],
     },
     extras_require={
         'word_list': [

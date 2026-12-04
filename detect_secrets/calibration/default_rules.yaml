@@ -1,0 +1,346 @@
+# detect-secrets context calibration ruleset
+#
+# This file is the single, reviewable source of truth for context-aware entropy
+# thresholds. It is loaded by detect_secrets.calibration.rules.load_rules and
+# every decision records `rules_sha256` (SHA-256 of this file's bytes) together
+# with the matched rule ids, so a scan result can always be traced back to the
+# exact ruleset that produced it.
+#
+# Design contract (enforced by the engine, not just by convention):
+#   1. The built-in credential-field safety net
+#      (detect_secrets/calibration/rules.py: SAFETY_SECRET_FIELD_PATTERNS)
+#      always routes credential-looking field names to the `secret-field`
+#      group with adjustment 0.0. User rules can never raise the cutoff for
+#      those fields.
+#   2. Every group adjustment is non-negative: calibration only raises the
+#      entropy bar for contexts explicitly classified as benign. Therefore a
+#      calibrated scan can only remove findings that matched a benign rule.
+#   3. Rules are first-match-wins in `priority` order (ascending), then rule id.
+#      A rule matches only when ALL of its non-empty matcher dimensions match.
+#
+# Threshold math: effective_limit = plugin.entropy_limit + group.adjustment
+# (clamped to [0, 8]); the candidate is reported when entropy > effective_limit,
+# preserving the historical strict-`>` semantics. `adjustment_by_plugin`
+# exists because the Base64 (default limit 4.5) and Hex (default limit 3.0,
+# with the all-digit penalty) entropy measures have different scales.
+#
+# The numeric adjustments below were calibrated against the labeled fixture
+# repositories under acceptance/repos (see docs/entropy-calibration.md for the
+# measured entropy distributions and the acceptance report under
+# artifacts/acceptance/). They are deliberately conservative: the raised bars
+# sit between the measured entropy of benign identifier/digest values and the
+# entropy of labeled real secrets in credential fields, which keep the stock
+# cutoff.
+
+schema_version: 1
+ruleset_id: detect-secrets-context-calibration-default
+version: 1.0.0
+description: >-
+  Reviewable file-type- and field-name-aware threshold groups for entropy
+  based secret detection. Reduces false positives from high-entropy but
+  non-secret configuration values (generated resource names, content
+  digests, encoded integrity blobs) while keeping the stock cutoff for
+  credential fields and all dedicated regex plugins.
+
+defaults:
+  group: legacy-default
+
+groups:
+  legacy-default:
+    description: >-
+      The stock one-size threshold: the plugin's configured entropy limit
+      (4.5 for Base64HighEntropyString, 3.0 for HexHighEntropyString).
+    adjustment: 0.0
+
+  secret-field:
+    description: >-
+      Field names that denote credentials (password, token, api_key, secret,
+      private_key, ...). The cutoff is never raised for these contexts; the
+      built-in safety net enforces this even if a custom ruleset omits it.
+    adjustment: 0.0
+
+  resource-identifier:
+    description: >-
+      Generated resource/object identifiers and display names in
+      configuration-as-code and config files. These routinely contain random
+      suffixes and reach entropy values just above the stock cutoff while
+      being resource names, not credentials.
+    adjustment: 0.7
+    adjustment_by_plugin:
+      HexHighEntropyString: 0.9
+    min_length: 16
+
+  content-digest:
+    description: >-
+      Content hashes, checksums, ETags and commit/revision SHAs. Hex digests
+      saturate the hex entropy measure around 4.0 and are extremely common
+      in config and CI metadata.
+    adjustment: 0.8
+    adjustment_by_plugin:
+      Base64HighEntropyString: 0.5
+      HexHighEntropyString: 1.2
+    min_length: 16
+
+  encoded-config-blob:
+    description: >-
+      Long base64/encoded configuration or integrity blobs carried in
+      explicitly non-credential fields (e.g. package integrity strings,
+      serialized config). The adjustment is small so genuinely random
+      secrets in any ambiguous field still cross the bar.
+    adjustment: 1.1
+    min_length: 24
+
+rules:
+  - id: terraform-resource-identifiers
+    priority: 10
+    group: resource-identifier
+    when:
+      file_globs:
+        - '*.tf'
+        - '*.tf.json'
+        - '*.tfvars'
+        - '*.hcl'
+      field_names:
+        - bucket
+        - bucket_name
+        - name
+        - resource_name
+        - resource_identifier
+        - identifier
+        - cluster_name
+        - cluster
+        - namespace
+        - namespace_name
+        - topic_name
+        - topic
+        - queue_name
+        - queue
+        - table_name
+        - table
+        - index_name
+        - index
+        - stream_name
+        - role_name
+        - role
+        - policy_name
+        - policy
+        - service_name
+        - service
+        - instance_name
+        - volume_name
+        - network_name
+        - vpc_name
+        - subnet_name
+        - container_name
+        - pod_name
+        - deployment_name
+        - workload_name
+        - resource_prefix
+        - name_prefix
+        - prefix
+        - suffix
+        - random_suffix
+        - unique_suffix
+        - random_id
+      field_patterns:
+        - '(?i)(^|[_./-])(bucket|bucket_name|cluster_name|cluster|namespace|namespace_name|topic_name|topic|queue_name|queue|table_name|table|index_name|index|stream_name|stream|role_name|role|policy_name|policy|service_name|service|instance_name|instance|volume_name|network_name|vpc_name|subnet_name|container_name|pod_name|deployment_name|workload_name|app_name|application_name|resource_name|resource_identifier|resource_prefix|name_prefix|generated_name|random_suffix|unique_suffix|random_id|region_identifier|zone_identifier|identifier|prefix|suffix|name)([_./-]|$)'
+    rationale: >-
+      In Terraform/HCL the matched fields name cloud resources; random
+      suffixes are used to make resource names globally unique and are not
+      credentials.
+    evidence: >-
+      acceptance/repos/repo-infra-terraform labels bucket/name/cluster/
+      random_suffix lines as benign; measured entropy of these values sits
+      below the calibrated group cutoff while planted tfvars secrets in
+      api_key/password fields keep the stock cutoff.
+
+  - id: yaml-json-k8s-config-identifiers
+    priority: 20
+    group: resource-identifier
+    when:
+      file_globs:
+        - '*.yaml'
+        - '*.yml'
+        - '*.json'
+      field_names:
+        - name
+        - resource_name
+        - bucket
+        - bucket_name
+        - cluster_name
+        - cluster
+        - namespace
+        - namespace_name
+        - topic_name
+        - queue_name
+        - table_name
+        - index_name
+        - service_name
+        - deployment_name
+        - pod_name
+        - container_name
+        - workload_name
+        - label
+        - value_name
+        - resource_prefix
+        - name_prefix
+        - prefix
+        - suffix
+        - random_suffix
+        - unique_suffix
+        - generated_name
+      field_patterns:
+        - '(?i)(^|[_./-])(bucket|bucket_name|cluster_name|cluster|namespace|namespace_name|topic_name|topic|queue_name|queue|table_name|table|index_name|index|stream_name|stream|role_name|role|policy_name|policy|service_name|service|instance_name|instance|volume_name|network_name|vpc_name|subnet_name|container_name|pod_name|deployment_name|workload_name|app_name|application_name|resource_name|resource_identifier|resource_prefix|name_prefix|generated_name|random_suffix|unique_suffix|random_id|region_identifier|zone_identifier|identifier|label|prefix|suffix|name)([_./-]|$)'
+    rationale: >-
+      YAML/JSON manifests and config files carry generated resource and
+      workload names with high-entropy suffixes; the YAML/Config transformers
+      normalize these to key/value lines, making the field name reliable.
+    evidence: >-
+      acceptance/repos/repo-k8s-platform labels ConfigMap/resource name
+      values as benign; all planted Secrets in password/token/tls fields
+      remain detected via the safety net and dedicated plugins.
+
+  - id: properties-env-ini-toml-identifiers
+    priority: 30
+    group: resource-identifier
+    when:
+      file_globs:
+        - '*.env'
+        - '.env*'
+        - '*.ini'
+        - '*.cfg'
+        - '*.conf'
+        - '*.config'
+        - '*.properties'
+        - '*.toml'
+      field_names:
+        - bucket
+        - bucket_name
+        - cluster_name
+        - cluster
+        - region
+        - zone
+        - availability_zone
+        - resource_name
+        - service_name
+        - host_name
+        - hostname
+        - endpoint_name
+        - queue_name
+        - topic_name
+        - table_name
+        - index_name
+        - namespace
+        - app_name
+        - application_name
+        - resource_prefix
+        - name_prefix
+        - prefix
+        - suffix
+        - random_suffix
+        - unique_suffix
+        - instance_id_suffix
+      field_patterns:
+        - '(?i)(^|[_./-])(bucket|bucket_name|cluster_name|cluster|region|zone|availability_zone|namespace|namespace_name|topic_name|topic|queue_name|queue|table_name|table|index_name|index|service_name|service|host_name|hostname|endpoint_name|app_name|application_name|resource_name|resource_prefix|name_prefix|generated_name|random_suffix|unique_suffix|identifier|prefix|suffix|name)([_./-]|$)'
+    rationale: >-
+      Key/value configuration files frequently embed generated identifiers
+      and deployment-specific random suffixes in non-credential keys.
+    evidence: >-
+      acceptance/repos/repo-app-config labels ENV/INI/TOML identifier values
+      as benign high-entropy config; real DB/API credentials use
+      password/secret/api_key/token field names and are untouched.
+
+  - id: source-code-config-constants
+    priority: 40
+    group: resource-identifier
+    when:
+      file_kinds:
+        - python
+        - javascript
+        - typescript
+        - java
+        - go
+        - ruby
+        - php
+        - c
+        - cpp
+        - csharp
+        - swift
+        - shell
+        - dockerfile
+        - makefile
+        - jenkinsfile
+      field_patterns:
+        - '(?i)(^|[_./-])(bucket|bucket_name|cluster_name|cluster|namespace|topic_name|topic|queue_name|queue|table_name|table|index_name|index|service_name|service|deployment_name|pod_name|container_name|workload_name|app_name|application_name|resource_name|resource_identifier|resource_prefix|name_prefix|generated_name|random_suffix|unique_suffix|random_id|region_identifier|zone_identifier|identifier|prefix|suffix|name)([_./-]|$)'
+      field_names:
+        - bucket
+        - cluster_name
+        - resource_name
+        - random_suffix
+        - unique_suffix
+        - name_prefix
+    rationale: >-
+      Application source defines configuration constants for resource names
+      and generated suffixes with the same high-entropy shape as secrets but
+      with unambiguous identifier field names.
+    evidence: >-
+      acceptance/repos/repo-app-config includes settings.py / config.js
+      constants; calibrated run removes only those labeled benign lines.
+
+  - id: content-digest-fields
+    priority: 50
+    group: content-digest
+    when:
+      field_patterns:
+        - '(?i)(^|[_./-])(checksum|checksums|content_checksum|digest|digests|image_digest|etag|e_tag|content_hash|hash|hashes|sha1|sha256|sha512|md5|commit_sha|commit_hash|commit|revision|rev|version_hash|integrity_hash)([_./-]|$)'
+    rationale: >-
+      Values in checksum/digest/etag/commit fields are cryptographic
+      hashes, not secrets; their entropy profile is characteristic and they
+      are among the most common entropy-plugin false positives in CI and
+      packaging metadata.
+    evidence: >-
+      Measured: 32-64 char hex digests score ~3.0-4.0 under the Hex plugin
+      (stock cutoff 3.0) and long base64 integrity strings score ~4.6-5.2
+      under the Base64 plugin (stock cutoff 4.5); the group adjustments move
+      the cutoff above these ranges while labeled random secrets in
+      credential fields score higher and keep the stock cutoff.
+
+  - id: encoded-config-blob-fields
+    priority: 60
+    group: encoded-config-blob
+    when:
+      file_globs:
+        - '*.yaml'
+        - '*.yml'
+        - '*.json'
+        - '*.toml'
+        - '*.ini'
+        - '*.cfg'
+        - '*.conf'
+        - '*.properties'
+        - '*.env'
+        - '.env*'
+        - '*.tf'
+        - '*.py'
+        - '*.js'
+        - '*.ts'
+      field_names:
+        - blob
+        - config_blob
+        - configblob
+        - encoded_config
+        - encoded_data
+        - encoded_value
+        - serialized_config
+        - configuration_blob
+        - integrity
+      field_patterns:
+        - '(?i)(^|[_./-])(base64_?blob|encoded_?config|config_?blob|serialized_?config|integrity)([_./-]|$)'
+    rationale: >-
+      Explicitly named encoded configuration/integrity blobs are long
+      base64 strings that trip the Base64 entropy cutoff despite carrying no
+      credential.
+    evidence: >-
+      acceptance fixtures include npm-style `sha512-...` integrity values
+      and base64 feature-flag blobs under non-credential field names; all
+      labeled real secrets remain detected.

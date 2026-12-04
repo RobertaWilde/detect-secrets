@@ -1,0 +1,11 @@
+[app]
+name = "order-api"
+
+bucket = "bucket-eCHsHHyykzAAX46TvFXvNParSPzey3"
+cluster_name = "cluster-name-5EUUi_jSavRunkgAGyJjDvNzsCin7n"
+topic_name = "topic-name-_c5KdbXYhPYxsLriLWdxvVuLfXvXyM"
+random_suffix = "random-suffix-8wJs76Q8caaEnXuEQi-cwyfpi2DYev"
+resource_prefix = "resource-prefix-ETPckzn-WEDZEurfVgAwmPy9yQ2uz6"
+namespace = "namespace-Ma7r7vTPQaa2uZFRL4CbXf4ztXQWnA"
+image_digest = "b8e5878134b929b80978ec9b62d2873127fd62c5f83275c66700ad9776b72534"
+client_secret = "d8GiX4xfVBGYC3zXjMGdJGMTc-JgdxDuD3sAJtXA"
