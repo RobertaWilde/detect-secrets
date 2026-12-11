@@ -6,6 +6,7 @@ import platform
 import sys
 from enum import Enum
 
+from ..core.evidence import format_evidence
 from ..types import SecretContext
 from ..util.color import AnsiColor
 from ..util.color import colorize
@@ -38,6 +39,11 @@ def print_context(context: SecretContext) -> None:
     else:
         context.snippet.target_line = colorize(context.snippet.target_line, AnsiColor.BOLD)
     print_message(str(context.snippet))
+
+    evidence = format_evidence(context.secret)
+    if evidence:
+        print_message(colorize('Evidence:', AnsiColor.BOLD))
+        print_message(evidence)
 
     print_message('-' * 10)
 

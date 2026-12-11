@@ -78,6 +78,11 @@ class BasePlugin(metaclass=ABCMeta):
                     secret=match,
                     line_number=line_number,
                     is_verified=is_verified,
+                    evidence=[{
+                        'reason': 'plugin_match',
+                        'plugin': self.__class__.__name__,
+                        'secret_type': self.secret_type,
+                    }],
                 ),
             )
 

@@ -1,12 +1,14 @@
 import hashlib
 from typing import Any
 from typing import Dict
+from typing import List
 from typing import Optional
 from typing import Union
 
 from ..util.color import AnsiColor
 from ..util.color import colorize
 from ..util.path import convert_local_os_path
+from .evidence import format_evidence
 
 
 class PotentialSecret:
@@ -30,6 +32,7 @@ class PotentialSecret:
         line_number: int = 0,
         is_secret: Optional[bool] = None,
         is_verified: bool = False,
+        evidence: Optional[List[Dict[str, Any]]] = None,
     ) -> None:
         """
         :param type: human-readable secret type, defined by the plugin
@@ -40,6 +43,7 @@ class PotentialSecret:
             Merely used as a reference for easy triage.
         :param is_secret: whether or not the secret is a true- or false- positive
         :param is_verified: whether the secret has been externally verified
+        :param evidence: ordered list of reasons explaining this judgment
         """
         self.type = type
         self.filename = filename
@@ -47,6 +51,7 @@ class PotentialSecret:
         self.set_secret(secret)
         self.is_secret = is_secret
         self.is_verified = is_verified
+        self.evidence: List[Dict[str, Any]] = list(evidence) if evidence else []
 
         # If two PotentialSecrets have the same values for these fields,
         # they are considered equal. Note that line numbers aren't included
@@ -72,7 +77,10 @@ class PotentialSecret:
         return hashlib.sha1(secret.encode('utf-8')).hexdigest()
 
     @classmethod
-    def load_secret_from_dict(cls, data: Dict[str, Union[str, int, bool]]) -> 'PotentialSecret':
+    def load_secret_from_dict(
+        cls,
+        data: Dict[str, Union[str, int, bool, List[Dict[str, Any]]]],
+    ) -> 'PotentialSecret':
         """Custom JSON decoder"""
         kwargs: Dict[str, Any] = {
             'type': str(data['type']),
@@ -85,6 +93,7 @@ class PotentialSecret:
             'line_number',
             'is_secret',
             'is_verified',
+            'evidence',
         }:
             if parameter in data:
                 kwargs[parameter] = data[parameter]
@@ -95,9 +104,9 @@ class PotentialSecret:
 
         return output
 
-    def json(self) -> Dict[str, Union[str, int, bool]]:
+    def json(self) -> Dict[str, Union[str, int, bool, List[Dict[str, Any]]]]:
         """Custom JSON encoder"""
-        attributes: Dict[str, Union[str, int, bool]] = {
+        attributes: Dict[str, Union[str, int, bool, List[Dict[str, Any]]]] = {
             'type': self.type,
             'filename': self.filename,
             'hashed_secret': self.secret_hash,
@@ -109,6 +118,9 @@ class PotentialSecret:
 
         if hasattr(self, 'is_secret') and self.is_secret is not None:
             attributes['is_secret'] = self.is_secret
+
+        if self.evidence:
+            attributes['evidence'] = self.evidence
 
         return attributes
 
@@ -133,7 +145,8 @@ class PotentialSecret:
         )
 
     def __str__(self) -> str:
-        return (
+        output = (
             f'Secret Type: {colorize(self.type, AnsiColor.BOLD)}\n'
             f'Location:    {self.filename}:{self.line_number}\n'
         )
+        return output + format_evidence(self)

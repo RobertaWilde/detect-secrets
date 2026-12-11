@@ -25,6 +25,22 @@ from .log import log
 from .plugins import Plugin
 from .potential_secret import PotentialSecret
 
+# Bounds on how much of a single file we are willing to pull into memory.
+# Both are configurable through settings (see `get_scan_limits`); the defaults
+# comfortably cover normal source files while keeping memory usage predictable
+# even when a maliciously huge file is dropped into the repository.
+DEFAULT_MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024
+DEFAULT_MAX_LINES_PER_FILE = 50000
+
+
+def get_scan_limits() -> Tuple[int, int]:
+    """Return ``(max_file_size_bytes, max_lines)`` honoring user settings."""
+    config = get_settings().scan_limits
+    return (
+        int(config.get('max_file_size_bytes', DEFAULT_MAX_FILE_SIZE_BYTES)),
+        int(config.get('max_lines_per_file', DEFAULT_MAX_LINES_PER_FILE)),
+    )
+
 
 def get_files_to_scan(
     *paths: str,
@@ -258,6 +274,18 @@ def _get_lines_from_file(filename: str) -> Generator[List[str], None, None]:
     :raises: IOError
     :raises: FileNotFoundError
     """
+    max_file_size, max_lines = get_scan_limits()
+    try:
+        file_size = os.path.getsize(filename)
+    except OSError:
+        file_size = 0
+    if file_size > max_file_size:
+        log.warning(
+            f'Skipping "{filename}": file size {file_size} bytes exceeds limit '
+            f'{max_file_size} bytes.',
+        )
+        return
+
     with open(filename) as f:
         log.info(f'Checking file: {filename}')
 
@@ -268,6 +296,13 @@ def _get_lines_from_file(filename: str) -> Generator[List[str], None, None]:
         except UnicodeDecodeError:
             # We flat out ignore binary files
             return
+
+        if len(lines) > max_lines:
+            log.warning(
+                f'Skipping remainder of "{filename}": line count {len(lines)} '
+                f'exceeds limit {max_lines}.',
+            )
+            lines = lines[:max_lines]
 
         yield lines
 
@@ -390,20 +425,21 @@ def _is_filtered_out(required_filter_parameters: Iterable[str], **kwargs: Any) -
     for filter_fn in get_filters_with_parameter(*required_filter_parameters):
         try:
             if call_function_with_arguments(filter_fn, **kwargs):
+                filter_path = getattr(filter_fn, 'path', filter_fn.__name__)
                 if 'secret' in kwargs:
                     debug_msg = f'Skipping "{0}" due to `{1}`.'.format(
                         kwargs['secret'],
-                        filter_fn.path,
+                        filter_path,
                     )
                 elif list(kwargs.keys()) == ['filename']:
                     # We want to make sure this is only run if we're skipping files (as compared
                     # to other filters that may include `filename` as a parameter).
                     debug_msg = 'Skipping "{0}" due to `{1}`'.format(
                         kwargs['filename'],
-                        filter_fn.path,
+                        filter_path,
                     )
                 else:
-                    debug_msg = 'Skipping secret due to `{0}`.'.format(filter_fn.path)
+                    debug_msg = 'Skipping secret due to `{0}`.'.format(filter_path)
 
                 log.info(debug_msg)
                 return True

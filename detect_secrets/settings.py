@@ -136,6 +136,9 @@ class Settings:
         # mapping of class names to initialization variables
         self.plugins: Dict[str, Dict[str, Any]] = {}
 
+        # scan-level resource bounds (kept separate from plugin class config)
+        self.scan_limits: Dict[str, int] = {}
+
         # mapping of python import paths to configuration variables
         self.filters: Dict[str, Dict[str, Any]] = {
             path: {}
@@ -151,12 +154,15 @@ class Settings:
                 'detect_secrets.filters.heuristic.is_lock_file',
                 'detect_secrets.filters.heuristic.is_not_alphanumeric_string',
                 'detect_secrets.filters.heuristic.is_swagger_file',
+                'detect_secrets.filters.config.is_non_secret_config_value',
+                'detect_secrets.filters.forged.is_forged_or_placeholder_secret',
             }
         }
 
     def set(self, other: 'Settings') -> None:
         self.plugins = other.plugins
         self.filters = other.filters
+        self.scan_limits = other.scan_limits
 
     def configure_plugins(self, config: List[Dict[str, Any]]) -> 'Settings':
         """
@@ -169,6 +175,12 @@ class Settings:
         for plugin in config:
             plugin = {**plugin}
             name = plugin.pop('name')
+            if name == 'detect_secrets.scan_limits':
+                self.scan_limits = {
+                    key: int(value)
+                    for key, value in plugin.items()
+                }
+                continue
             self.plugins[name] = plugin
 
         get_plugins.cache_clear()
@@ -239,6 +251,9 @@ class Settings:
                 **serialized_plugin,
             })
 
+        if self.scan_limits:
+            plugins_used.append({'name': 'detect_secrets.scan_limits', **self.scan_limits})
+
         return {
             'plugins_used': sorted(
                 plugins_used,
@@ -266,6 +281,9 @@ def get_plugins() -> List:
     return [
         plugins.initialize.from_plugin_classname(classname)
         for classname in get_settings().plugins
+        # Dotted keys hold scan-level configuration (e.g. scan size limits),
+        # not plugin class names.
+        if '.' not in classname
     ]
 
 

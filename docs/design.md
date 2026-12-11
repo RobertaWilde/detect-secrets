@@ -56,6 +56,11 @@ We can see that the JSON dump clearly shows this.
 }
 ```
 
+Every alert additionally carries an ordered `evidence` list explaining the judgment,
+e.g. the plugin that matched plus, for high-entropy strings, the computed entropy,
+the configured limit and the candidate length. This makes each alert self-explanatory
+during triage instead of forcing the reviewer to guess why it fired.
+
 However, since it is designed for easy reading, we didn't want the baseline to be the single
 file that contained all the secrets in a given repository. Therefore, we mask the secret by
 hashing it with three core attributes:

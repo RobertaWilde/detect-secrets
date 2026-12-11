@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid80399",
+  "B": "/home/dev/feedback/uid80399",
+  "sha": "0c0ced9cbffdbc673fc08f1b165c4361ae4d7a44",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "Yelp",
+    "repo": "detect-secrets",
+    "sha": "0c0ced9cbffdbc673fc08f1b165c4361ae4d7a44"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "detect-secrets",
+    "cloneUrl": "https://github.com/RobertaWilde/detect-secrets.git"
+  },
+  "at": "2026-12-11T00:45:59.828Z"
+}
